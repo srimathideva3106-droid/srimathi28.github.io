@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srimathi D — AI & Data Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #162235;
+    --cream: #F5F0E8;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --teal: #1D9E75;
+    --teal-light: #5DCAA5;
+    --muted: #8A9BB0;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(13, 27, 42, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(29, 158, 117, 0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 80% at 20% 30%, rgba(201, 168, 76, 0.06) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-eyebrow .line {
+    width: 40px; height: 1px; background: var(--gold);
+  }
+
+  .hero-eyebrow span {
+    font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    color: var(--white);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 460px;
+  }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(245, 240, 232, 0.3);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: border-color 0.3s, color 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    display: flex; justify-content: flex-end; align-items: center;
+  }
+
+  .hero-card {
+    width: 320px;
+    background: var(--navy-mid);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    padding: 2rem;
+    position: relative;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; right: -1px;
+    width: 60px; height: 60px;
+    border-top: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+
+  .hero-card::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: -1px;
+    width: 60px; height: 60px;
+    border-bottom: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+  }
+
+  .avatar-ring {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    background: rgba(201, 168, 76, 0.08);
+  }
+
+  .hero-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 0.25rem;
+    color: var(--white);
+  }
+
+  .hero-card p {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-item .num {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--teal-light);
+    display: block;
+  }
+
+  .stat-item .label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* SECTION BASE */
+  section {
+    padding: 6rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex; align-items: center; gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: rgba(201, 168, 76, 0.2);
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .section-title-group h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--white);
+    line-height: 1.1;
+  }
+
+  .section-title-group p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  /* SKILLS */
+  #skills { background: rgba(22, 34, 53, 0.5); max-width: 100%; padding: 6rem 4rem; }
+  #skills-inner { max-width: 1200px; margin: 0 auto; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--navy);
+    border: 1px solid rgba(201, 168, 76, 0.12);
+    padding: 1.75rem;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+
+  .skill-card:hover::before { width: 100%; }
+  .skill-card:hover { border-color: rgba(201, 168, 76, 0.4); transform: translateY(-4px); }
+
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .skill-card h3 {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .tag {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid rgba(93, 202, 165, 0.3);
+    font-size: 0.78rem;
+    color: var(--teal-light);
+    background: rgba(29, 158, 117, 0.08);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .project-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(201, 168, 76, 0.35);
+    transform: translateY(-4px);
+  }
+
+  .project-semester {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .project-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .project-divider {
+    width: 40px; height: 2px;
+    background: var(--teal);
+    margin-bottom: 1.25rem;
+  }
+
+  .project-points {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+
+  .project-points li {
+    font-size: 0.88rem;
+    color: rgba(245, 240, 232, 0.75);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .project-points li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-size: 0.75rem;
+    top: 0.1em;
+  }
+
+  .accuracy-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    margin-top: 1.25rem;
+    padding: 0.4rem 1rem;
+    background: rgba(29, 158, 117, 0.12);
+    border: 1px solid rgba(29, 158, 117, 0.3);
+    font-size: 0.8rem;
+    color: var(--teal-light);
+  }
+
+  /* EDUCATION */
+  .edu-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .edu-timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201, 168, 76, 0.1));
+  }
+
+  .edu-item {
+    position: relative;
+    padding: 0 0 3rem 2rem;
+  }
+
+  .edu-dot {
+    position: absolute;
+    left: -2.5rem;
+    top: 6px;
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: var(--navy);
+  }
+
+  .edu-item:first-child .edu-dot { background: var(--gold); }
+
+  .edu-year {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .edu-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-item .institution {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .gpa-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: rgba(201, 168, 76, 0.12);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    font-size: 0.78rem;
+    color: var(--gold);
+  }
+
+  /* CONTACT */
+  .contact-section {
+    text-align: center;
+    padding: 6rem 4rem;
+    background: var(--navy-mid);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 168, 76, 0.04) 0%, transparent 70%);
+  }
+
+  .contact-inner { position: relative; max-width: 600px; margin: 0 auto; }
+
+  .contact-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-section > .contact-inner > p {
+    color: var(--muted);
+    margin-bottom: 3rem;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-item {
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+    padding: 1rem 2rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+    transition: border-color 0.3s;
+  }
+
+  .contact-item:hover { border-color: rgba(201, 168, 76, 0.35); }
+
+  .contact-item .ci-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    width: 60px;
+    text-align: right;
+  }
+
+  .contact-item .ci-value {
+    color: var(--cream);
+    font-size: 0.95rem;
+    flex: 1;
+    text-align: left;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.78rem;
+    color: rgba(138, 155, 176, 0.5);
+    letter-spacing: 0.08em;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content { animation: fadeInUp 0.8s ease forwards; }
+  .hero-visual { animation: fadeInUp 0.8s 0.2s ease forwards; opacity: 0; animation-fill-mode: forwards; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { justify-content: center; margin-top: 2rem; }
+    section { padding: 4rem 1.5rem; }
+    #skills { padding: 4rem 1.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .contact-section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Srimathi Deva</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="line"></span>
+        <span>AI & Data Science</span>
+      </div>
+      <h1>Hi, I'm<br><em>Srimathi D</em></h1>
+      <p class="hero-subtitle">
+        Pre-final year B.Tech student passionate about building intelligent systems. I turn raw data into meaningful predictions — from healthcare to finance.
+      </p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="avatar-ring">SD</div>
+        <h3>Srimathi D</h3>
+        <p>Kathir College of Engineering</p>
+        <div class="stat-row">
+          <div class="stat-item">
+            <span class="num">7.0</span>
+            <span class="label">GPA</span>
+          </div>
+          <div class="stat-item">
+            <span class="num">2</span>
+            <span class="label">Projects</span>
+          </div>
+          <div class="stat-item">
+            <span class="num">~80%</span>
+            <span class="label">Accuracy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div id="skills">
+  <div id="skills-inner">
+    <div class="section-header">
+      <div class="section-number">01</div>
+      <div class="section-title-group">
+        <h2>Technical Skills</h2>
+        <p>Tools & Technologies</p>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="skill-icon">🐍</span>
+        <h3>Programming</h3>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">C (Basic)</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">📊</span>
+        <h3>Libraries</h3>
+        <div class="skill-tags">
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">Matplotlib</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🧠</span>
+        <h3>Concepts</h3>
+        <div class="skill-tags">
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Data Structures</span>
+          <span class="tag">EDA</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🛠️</span>
+        <h3>Tools</h3>
+        <div class="skill-tags">
+          <span class="tag">Jupyter Notebook</span>
+          <span class="tag">Google Colab</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <div class="section-number">02</div>
+    <div class="section-title-group">
+      <h2>Projects</h2>
+      <p>Machine Learning Builds</p>
+    </div>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <span class="project-semester">4th Semester</span>
+      <h3>Loan Approval Detection</h3>
+      <div class="project-divider"></div>
+      <ul class="project-points">
+        <li>Built a machine learning model using Logistic Regression to predict loan approval status</li>
+        <li>Performed data preprocessing and exploratory data analysis using Pandas and Matplotlib</li>
+        <li>Cleaned and structured real-world financial datasets for model training</li>
+      </ul>
+      <span class="accuracy-badge">✦ ~80% accuracy on test dataset</span>
+    </div>
+    <div class="project-card">
+      <span class="project-semester">5th Semester</span>
+      <h3>Breast Cancer Detection</h3>
+      <div class="project-divider"></div>
+      <ul class="project-points">
+        <li>Developed a classification model using Scikit-learn to detect malignant vs benign tumors</li>
+        <li>Applied feature selection and data preprocessing techniques for optimal performance</li>
+        <li>Achieved high accuracy in early-stage cancer prediction</li>
+      </ul>
+      <span class="accuracy-badge">✦ High accuracy in early-stage prediction</span>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <div class="section-number">03</div>
+    <div class="section-title-group">
+      <h2>Education</h2>
+      <p>Academic Journey</p>
+    </div>
+  </div>
+  <div class="edu-timeline">
+    <div class="edu-item">
+      <div class="edu-dot"></div>
+      <span class="edu-year">Present</span>
+      <h3>B.Tech — Artificial Intelligence & Data Science</h3>
+      <p class="institution">Kathir College of Engineering, Coimbatore</p>
+      <span class="gpa-badge">GPA: 7.0</span>
+    </div>
+    <div class="edu-item">
+      <div class="edu-dot"></div>
+      <span class="edu-year">2023</span>
+      <h3>HSC — Computer Science with Mathematics</h3>
+      <p class="institution">PSGR Krishnammal Higher Secondary School</p>
+    </div>
+    <div class="edu-item">
+      <div class="edu-dot"></div>
+      <span class="edu-year">2021</span>
+      <h3>SSLC</h3>
+      <p class="institution">PSGR Krishnammal Higher Secondary School</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <h2>Let's Connect</h2>
+    <p>I'm actively looking for internships to apply and grow my skills in AI & Data Science. Feel free to reach out!</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <span class="ci-label">Email</span>
+        <span class="ci-value">srimathideva3106@gmail.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="ci-label">Phone</span>
+        <span class="ci-value">+91 9791473184</span>
+      </div>
+      <div class="contact-item">
+        <span class="ci-label">Location</span>
+        <span class="ci-value">41, Vellapan Street, Coimbatore</span>
+      </div>
+    </div>
+    <a href="mailto:srimathideva3106@gmail.com" class="btn-primary">Send a Message</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Srimathi D &nbsp;·&nbsp; B.Tech AI & Data Science &nbsp;·&nbsp; Coimbatore</p>
+</footer>
+
+</body>
+</html>
